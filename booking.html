@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>ฟอร์มจองตั๋ว</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      font-family: sans-serif;
+    }
+    form {
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+    }
+    h2 {
+      margin-bottom: 20px;
+    }
+    label {
+      display: block;
+      margin-bottom: 10px;
+      text-align: left;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 6px;
+      margin-top: 4px;
+      box-sizing: border-box;
+    }
+    .button-group {
+      margin-top: 20px;
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+    }
+    .button-group a,
+    .button-group button {
+      background-color: #4caf50;
+      color: white;
+      padding: 8px 16px;
+      border: none;
+      border-radius: 5px;
+      font-weight: bold;
+      font-size: 16px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h2>ฟอร์มจองตั๋ว</h2>
+  <form id="bookingForm">
+    <label>ชื่อ-นามสกุล:
+      <input type="text" id="name">
+    </label>
+
+    <label>เบอร์โทรศัพท์:
+      <input type="text" id="phone">
+    </label>
+
+    <label>ประเภทตั๋ว:
+      <select id="ticketType">
+        <option value="ปกติ">ปกติ</option>
+        <option value="VIP">VIP</option>
+        <option value="Premium">Premium</option>
+      </select>
+    </label>
+
+    <label>จำนวนตั๋ว:
+      <input type="number" id="ticketCount" min="1" max="5">
+    </label>
+
+    <div class="button-group">
+      <a href="index.html">🔙 กลับหน้าเลือกฟอร์ม</a>
+      <button type="submit">จองตั๋ว</button>
+    </div>
+  </form>
+
+  <div id="bookingError" class="error"></div>
+  <div id="bookingModal" class="modal"></div>
+  <script src="booking.js"></script>
+</body>
+</html>

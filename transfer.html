@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>ฟอร์มคำร้องโอนย้ายสาขา</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      font-family: sans-serif;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+    }
+
+    form {
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 10px;
+      text-align: left;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 6px;
+      margin-top: 4px;
+      box-sizing: border-box;
+    }
+
+    textarea {
+      height: 80px;
+    }
+
+    .button-group {
+      margin-top: 20px;
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    .button-group a,
+    .button-group button {
+      background-color: #4caf50;
+      color: white;
+      padding: 8px 16px;
+      border: none;
+      border-radius: 5px;
+      font-weight: bold;
+      font-size: 16px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h2>คำร้องขอโอนย้ายสาขาวิชาต่างคณะ (มขพ16)</h2>
+  <form id="transferForm">
+    <label>ชื่อ-นามสกุล:
+      <input type="text" id="fullname">
+    </label>
+
+    <label>รหัสนักศึกษา:
+      <input type="text" id="studentId">
+    </label>
+
+    <label>สาขาวิชาปัจจุบัน:
+      <input type="text" id="currentDept">
+    </label>
+
+    <label>คณะที่ต้องการย้ายไป:
+      <input type="text" id="targetFaculty">
+    </label>
+
+    <label>สาขาวิชาที่ต้องการย้ายไป:
+      <input type="text" id="targetDept">
+    </label>
+
+    <label>เหตุผลในการขอย้าย:
+      <textarea id="reason"></textarea>
+    </label>
+
+    <div class="button-group">
+      <a href="index.html">🔙 กลับหน้าเลือกฟอร์ม</a>
+      <button type="submit">ส่งคำร้อง</button>
+    </div>
+  </form>
+
+  <div id="transferError" class="error"></div>
+  <div id="transferModal" class="modal"></div>
+
+  <script src="transfer.js"></script>
+</body>
+</html>

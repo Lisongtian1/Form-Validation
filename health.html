@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>แบบสอบถามสุขภาพ</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      font-family: sans-serif;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+    }
+
+    form {
+      width: 100%;
+      max-width: 400px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 10px;
+      text-align: left;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 6px;
+      margin-top: 4px;
+      box-sizing: border-box;
+    }
+
+    .button-group {
+      display: flex;
+      justify-content: space-between;
+      align-items: stretch;
+      gap: 10px;
+    }
+
+    .button-group a,
+    .button-group button {
+      flex: 1;
+      background-color: #4caf50;
+      color: white;
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      font-weight: bold;
+      font-size: 16px;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h2>แบบสอบถามสุขภาพ</h2>
+  <form id="healthForm">
+    <label>อายุ:
+      <input type="number" id="age" min="15" max="60">
+    </label>
+
+    <label>เพศ:</label>
+   <div style="display: flex; gap: 20px;">
+    <label style="display: flex; align-items: center; gap: 6px;">
+        ชาย <input type="radio" name="gender" value="ชาย">
+    </label>
+
+    <label style="display: flex; align-items: center; gap: 6px;">
+        หญิง <input type="radio" name="gender" value="หญิง">
+    </label>
+    </div>
+
+    <label>น้ำหนัก (กก.):
+      <input type="number" id="weight">
+    </label>
+
+    <label>ส่วนสูง (ซม.):
+      <input type="number" id="height">
+    </label>
+
+    <label style="display: flex; align-items: center; gap: 6px;">
+        มีโรคประจำตัว:
+        <input type="checkbox" id="hasDisease">
+       
+    </label>
+
+    <textarea id="diseaseDetail" placeholder="กรอกรายละเอียดโรค" disabled></textarea>
+
+    <div class="button-group">
+      <a href="index.html">🔙 กลับหน้าเลือกฟอร์ม</a>
+      <button type="submit">ส่งข้อมูลสุขภาพ</button>
+    </div>
+  </form>
+
+  <div id="healthError" class="error"></div>
+  <div id="healthResult" class="modal"></div>
+
+  <script src="health.js"></script>
+</body>
+</html>

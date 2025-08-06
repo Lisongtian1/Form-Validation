@@ -2,138 +2,15 @@
 <html lang="th">
 <head>
   <meta charset="UTF-8">
-  <title>รวมฟอร์มจองตั๋ว / สุขภาพ / โอนย้ายสาขา</title>
-  <style>
-    body { font-family: sans-serif; margin: 30px; }
-    form { margin-bottom: 40px; }
-    .error { color: red; margin-top: 10px; }
-    .modal { display: none; background: #def; padding: 15px; border: 1px solid #aaa; margin-top: 20px; }
-    textarea { width: 100%; height: 80px; }
-  </style>
+  <title>รวมแบบฟอร์ม</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- Event Booking Form -->
-  <h2>ฟอร์มจองตั๋ว</h2>
-  <form id="bookingForm">
-    <label>ชื่อ-นามสกุล: <input type="text" id="name"></label><br><br>
-    <label>เบอร์โทรศัพท์: <input type="text" id="phone"></label><br><br>
-    <label>ประเภทตั๋ว:
-      <select id="ticketType">
-        <option value="ปกติ">ปกติ</option>
-        <option value="VIP">VIP</option>
-        <option value="Premium">Premium</option>
-      </select>
-    </label><br><br>
-    <label>จำนวนตั๋ว: <input type="number" id="ticketCount" min="1" max="5"></label><br><br>
-    <button type="submit">จองตั๋ว</button>
-  </form>
-  <div id="bookingError" class="error"></div>
-  <div id="bookingModal" class="modal"></div>
-
-  <!-- Health Survey Form -->
-  <h2>แบบสอบถามสุขภาพ</h2>
-  <form id="healthForm">
-    <label>อายุ: <input type="number" id="age" min="15" max="60"></label><br><br>
-    <label>เพศ:
-      <label><input type="radio" name="gender" value="ชาย"> ชาย</label>
-      <label><input type="radio" name="gender" value="หญิง"> หญิง</label>
-    </label><br><br>
-    <label>น้ำหนัก (กก.): <input type="number" id="weight"></label><br><br>
-    <label>ส่วนสูง (ซม.): <input type="number" id="height"></label><br><br>
-    <label><input type="checkbox" id="hasDisease"> มีโรคประจำตัว</label><br>
-    <textarea id="diseaseDetail" placeholder="กรอกรายละเอียดโรค" disabled></textarea><br><br>
-    <button type="submit">ส่งข้อมูลสุขภาพ</button>
-  </form>
-  <div id="healthError" class="error"></div>
-  <div id="healthResult" class="modal"></div>
-
-  <!-- KMUTT Transfer Form -->
-  <h2>คำร้องขอโอนย้ายสาขาวิชาต่างคณะ (มจท16)</h2>
-  <form id="transferForm">
-    <label>ชื่อ-นามสกุล: <input type="text" id="fullname"></label><br><br>
-    <label>รหัสนักศึกษา: <input type="text" id="studentId"></label><br><br>
-    <label>สาขาวิชาปัจจุบัน: <input type="text" id="currentDept"></label><br><br>
-    <label>คณะที่ต้องการย้ายไป: <input type="text" id="targetFaculty"></label><br><br>
-    <label>สาขาวิชาที่ต้องการย้ายไป: <input type="text" id="targetDept"></label><br><br>
-    <label>เหตุผลในการขอย้าย: <br><textarea id="reason"></textarea></label><br><br>
-    <button type="submit">ส่งคำร้อง</button>
-  </form>
-  <div id="transferError" class="error"></div>
-  <div id="transferModal" class="modal"></div>
-
-  <script>
-    // Booking validation
-    document.getElementById("bookingForm").addEventListener("submit", function(e) {
-      e.preventDefault();
-      const name = document.getElementById("name").value.trim();
-      const phone = document.getElementById("phone").value.trim();
-      const ticketType = document.getElementById("ticketType").value;
-      const ticketCount = parseInt(document.getElementById("ticketCount").value);
-      const errorDiv = document.getElementById("bookingError");
-      const modal = document.getElementById("bookingModal");
-
-      errorDiv.textContent = "";
-      modal.style.display = "none";
-
-      if (name.split(" ").length < 2) return errorDiv.textContent = "ชื่อ-นามสกุลต้องมีอย่างน้อย 2 คำ";
-      if (!/^0\d{9}$/.test(phone)) return errorDiv.textContent = "เบอร์โทรต้องขึ้นต้นด้วย 0 และมี 10 หลัก";
-      if (ticketCount < 1 || ticketCount > 5) return errorDiv.textContent = "จำนวนตั๋วต้องระหว่าง 1 ถึง 5";
-      if ((ticketType === "VIP" || ticketType === "Premium") && ticketCount > 2)
-        return errorDiv.textContent = "VIP/Premium จำกัดไม่เกิน 2 ใบ";
-
-      modal.textContent = `✅ จองตั๋วสำเร็จ จำนวน: ${ticketCount} ใบ ประเภท: ${ticketType}`;
-      modal.style.display = "block";
-    });
-
-    // Health Survey validation
-    document.getElementById("hasDisease").addEventListener("change", function() {
-      document.getElementById("diseaseDetail").disabled = !this.checked;
-    });
-
-    document.getElementById("healthForm").addEventListener("submit", function(e) {
-      e.preventDefault();
-      const age = parseInt(document.getElementById("age").value);
-      const gender = document.querySelector('input[name="gender"]:checked');
-      const weight = parseFloat(document.getElementById("weight").value);
-      const height = parseFloat(document.getElementById("height").value);
-      const hasDisease = document.getElementById("hasDisease").checked;
-      const diseaseDetail = document.getElementById("diseaseDetail").value.trim();
-      const errorDiv = document.getElementById("healthError");
-      const resultDiv = document.getElementById("healthResult");
-
-      errorDiv.textContent = "";
-      resultDiv.style.display = "none";
-
-      if (!age || age < 15 || age > 60) return errorDiv.textContent = "อายุระหว่าง 15–60 ปี";
-      if (!gender) return errorDiv.textContent = "กรุณาเลือกเพศ";
-      if (!weight || weight <= 0) return errorDiv.textContent = "น้ำหนักไม่ถูกต้อง";
-      if (!height || height <= 0) return errorDiv.textContent = "ส่วนสูงไม่ถูกต้อง";
-      if (hasDisease && diseaseDetail.length < 1) return errorDiv.textContent = "กรุณากรอกโรคประจำตัว";
-
-      const bmi = weight / Math.pow(height / 100, 2);
-      let category = bmi < 18.5 ? "น้ำหนักต่ำ" : bmi < 25 ? "ปกติ" : bmi < 30 ? "น้ำหนักเกิน" : "อ้วน";
-
-      resultDiv.innerHTML = `💡 ค่า BMI: <strong>${bmi.toFixed(2)}</strong> (${category})`;
-      resultDiv.style.display = "block";
-    });
-
-    // Transfer request validation
-    document.getElementById("transferForm").addEventListener("submit", function(e) {
-      e.preventDefault();
-      const fullname = document.getElementById("fullname").value.trim();
-      const studentId = document.getElementById("studentId").value.trim();
-      const currentDept = document.getElementById("currentDept").value.trim();
-      const targetFaculty = document.getElementById("targetFaculty").value.trim();
-      const targetDept = document.getElementById("targetDept").value.trim();
-      const reason = document.getElementById("reason").value.trim();
-      const errorDiv = document.getElementById("transferError");
-      const modal = document.getElementById("transferModal");
-
-      errorDiv.textContent = "";
-      modal.style.display = "none";
-
-      if (fullname.split(" ").length < 2) return errorDiv.textContent = "กรอกชื่อ-นามสกุลให้ครบ";
-      if (!/^\d{10}$/.test(studentId)) return errorDiv.textContent = "รหัสนักศึกษาต้องมี 10 หลัก";
-      if (!currentDept || !targetFaculty || !targetDept) return errorDiv.textContent = "กรอกข้อมูลสาขาและคณะให้ครบ";
-      if (reason.length < 20) return errorDiv.textContent = "เหตุผล";
- </script>
+  <h1>เลือกฟอร์ม</h1>
+  <ul>
+    <li><a href="booking.html">จองตั๋ว</a></li>
+    <li><a href="health.html">สุขภาพ</a></li>
+    <li><a href="transfer.html">โอนย้ายสาขา</a></li>
+  </ul>
+</body>
+</html>
